@@ -12,7 +12,7 @@ const places=['All','Iceland','Australia','Bangkok','New York','India'];
 const menus=[['home','Home'],['scenes','Scenes'],['works','Works'],['photography','Photography'],['biography','Biography']];
 let currentPlace='All';
 const page=document.querySelector('#app');
-page.innerHTML=`<button class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menu</button><aside class="sidebar"><a class="identity" href="#home">DAWN<span>정다운 · 새벽소리</span></a><nav id="navigation" aria-label="주 메뉴">${menus.map(([id,label])=>`<a href="#${id}" data-page="${id}">${label}</a>`).join('')}<a href="https://www.instagram.com/jeongdawn/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav><p class="sidebar-footer">© ${new Date().getFullYear()} DAWN</p></aside><main id="main" tabindex="-1"></main><dialog class="lightbox" aria-labelledby="photo-caption"><button class="lightbox-close" aria-label="사진 닫기">Close ×</button><div class="lightbox-image"></div><div class="lightbox-controls"><button data-photo-step="-1" aria-label="이전 사진">←</button><p id="photo-caption"></p><button data-photo-step="1" aria-label="다음 사진">→</button></div></dialog>`;
+page.innerHTML=`<button class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menu</button><aside class="sidebar"><a class="identity" href="#home">DAWN<span>정다운 · 새벽소리</span></a><nav id="navigation" aria-label="주 메뉴">${menus.map(([id,label])=>`<a href="#${id}" data-page="${id}">${label}</a>`).join('')}<a href="https://www.instagram.com/jeongdawn/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="contact-nav" href="mailto:jeongdawn@naver.com">Contact ↗</a></nav><p class="sidebar-footer">© ${new Date().getFullYear()} DAWN</p></aside><main id="main" tabindex="-1"></main><dialog class="lightbox" aria-labelledby="photo-caption"><button class="lightbox-close" aria-label="사진 닫기">Close ×</button><div class="lightbox-image"></div><div class="lightbox-controls"><button data-photo-step="-1" aria-label="이전 사진">←</button><p id="photo-caption"></p><button data-photo-step="1" aria-label="다음 사진">→</button></div></dialog>`;
 page.insertAdjacentHTML('beforeend',`<dialog class="exhibition-dialog" aria-labelledby="exhibition-title"><button class="exhibition-close" aria-label="전시 소개 닫기">Close ×</button><div class="exhibition-body"><h2 id="exhibition-title">이미 당신도 전시의 일부</h2><p class="exhibition-meta">정금형 작업실 겸 수장고, Bucheon<br>Jul 4 – Jul 6, 2025</p><p>〈이미 당신도 전시의 일부〉는 &quot;(현시원) in 정금형 작업실 겸 수장고&quot;의 일부다. 작가 정금형에게 제안을 받은 현시원은 연세대학교 커뮤니케이션대학원의 25-1학기 수업인 '전시 매체'의 참여자들을 정금형 작업실 및 수장고로 초대하기로 한다. 벡오, 손샛별, 신수찬, 임민지, 정다운이 정금형의 공간에서 전시한다.</p><h3>참여 작가</h3><p>벡오, 손샛별, 신수찬, 임민지, 정다운</p></div></dialog>`);
 const exhibitionDialog=document.querySelector('.exhibition-dialog');
 const exhibitionIntroductions={
@@ -79,7 +79,7 @@ let photoIndex=0;
 let lightboxPhotos=photographs;
 let photoReturn;
 function renderHome(){
- main.innerHTML=`<section class="home" aria-label="필름 사진"><div class="home-photo"><img src="./photographs/home-film.jpg" width="638" height="636" alt="DAWN의 필름 사진"></div></section>`;
+ main.innerHTML=`<section class="home" aria-label="필름 사진"><div class="home-photo"><img src="./photographs/home-film.jpg" width="638" height="636" alt="DAWN의 필름 사진"></div><div class="home-introduction"><p>사운드 아트 · 음악 제작 · 인터랙티브 사운드</p><p>정다운 / DAWN</p></div></section>`;
 }
 const scenePhotos=[
  {image:'./works/phasic-1.jpg',title:'PRELUDE 01: Omyo Cho «Phasic»',part:'사운드 아트·전시',href:'#works/sound-art/hanwha-pompidou-ceiling'},
@@ -105,6 +105,17 @@ for(const entry of entries.filter(entry=>entry.id.startsWith('myvatn-')||['john-
  const related=entry.id.startsWith('myvatn-')?`<h3>Myvatn 관련 작업</h3><div class="related-works">${myvatnWorks.filter(item=>item.id!==entry.id).map(item=>`<button type="button" data-related-work="${item.id}">${escape(item.title)} · ${escape(item.year)} ↗</button>`).join('')}</div>`:'';
  exhibitionIntroductions[entry.id]=`<h2 id="exhibition-title">${escape(entry.title)}</h2><p class="exhibition-meta">${escape(entry.year)}</p>${workDescription(entry)}${url&&entry.id!=='john-cameron-mitchell'?`<p>${external(url,'영상·관련 자료 보기')}</p>`:''}${related}`;
 }
+const contributionSummaries={
+ 'hanwha-pompidou-ceiling':'정다운은 Studio Omyo Cho의 2분 30초 길이 단채널 영상 〈Phasic〉의 사운드 제작을 맡았다.',
+ 'myvatn-shake':'정다운은 작사·작곡·편곡과 믹싱에 참여하고, 뮤직비디오를 제작했다. 음악 제작과 영상 작업을 함께 수행했다.',
+ 'myvatn-bury':'정다운은 작사·작곡·편곡과 믹싱에 참여하고, 뮤직비디오를 제작했다. 음악과 영상 두 영역에 걸쳐 작업했다.',
+ 'myvatn-like-you-lady':'정다운은 노래와 작사·작곡·편곡, 믹싱에 참여하고 뮤직비디오를 제작했다. 보컬과 음악 제작, 영상 작업을 함께 수행했다.',
+ 'myvatn-rain':'정다운은 디지털 싱글 〈Rain〉의 편곡과 믹싱에 참여했다.',
+ 'john-cameron-mitchell':'정다운은 존 카메론 미첼 내한 공연에 건반 연주자로 참여했다.',
+ 'hedwig':'정다운은 뮤지컬 〈헤드윅〉의 앵그리인치 밴드에서 미르코 역으로 참여했다. 2019년 홍익대 대학로 아트센터, 2021년 충무아트센터, 2024년 샤롯데씨어터 공연에 함께했다.'
+};
+for(const [id,summary] of Object.entries(contributionSummaries)){const intro=exhibitionIntroductions[id];const end=intro?.indexOf('</p>');if(end>=0)exhibitionIntroductions[id]=intro.slice(0,end+4)+`<p class="work-contribution">${escape(summary)}</p>`+intro.slice(end+4);}
+exhibitionIntroductions['already-part-of-exhibition']=exhibitionIntroductions['already-part-of-exhibition'].replace('<h3>작품 소개</h3>','<p>정다운은 〈Audible Body〉의 작가로 참여해 작품 기획, 사운드 시스템 설계, Max 프로그래밍, 설치를 맡았다. 관객의 움직임이 소리로 확장되는 작품의 상호작용을 설계하고 구현했다.</p><h3>작품 소개</h3>');
 exhibitionDialog.addEventListener('click',event=>{const button=event.target.closest('[data-related-work]');if(button)openWorkIntroduction(button.dataset.relatedWork,exhibitionReturn);});
 function renderScenes(){
  main.innerHTML=`<section class="scenes-page" aria-label="대표 작업"><header class="scenes-header"><h1>Scenes</h1><span class="scenes-intro">Selected works</span></header><div class="scenes-board">${scenePhotos.map(photo=>`<a class="scene-slide" href="${photo.href}" aria-label="${escape(photo.title)} 보기"><div class="scene-image"><img src="${photo.image}" alt="${escape(photo.title)}"></div><div class="scene-copy"><p>${escape(photo.part)}</p><h2>${escape(photo.title)}</h2></div></a>`).join('')}</div></section>`;
@@ -197,12 +208,20 @@ function workTitle(entry,media){
  return escape(entry.title);
 }
 
+let worksQuery="";
+const normalizeWorkSearch=value=>String(value).normalize("NFKC").toLocaleLowerCase().replace(/\s+/g,"");
 function renderWorks(selectedCategory){
  const category=categories.find(item=>item.id===selectedCategory);
  const group=category||{id:'all',label:'전체 작업'};
  const works=category?entries.filter(entry=>entry.categories.includes(category.id)):entries;
  const filters=[{id:'all',label:`전체 작업 (${entries.length})`},...categories];
- main.innerHTML=`<section class="content text-content"><h1>Works</h1><nav class="work-categories" aria-label="작업 분야">${filters.map(filter=>`<a href="#works/${filter.id}" ${filter.id===group.id?'aria-current="page"':''}>${escape(filter.label)}</a>`).join('')}</nav><section class="work-group" id="group-${group.id}"><h2>${escape(group.label)}<span class="work-sort-label">최신순 · ${works.length}개</span></h2><div>${works.map(entry=>{const media=workMedia(entry);return `<article id="work-${group.id}-${entry.id}" data-work-id="${escape(entry.id)}" class="work-row${media?' has-thumbnail':''}${media.includes('is-multiple')?' has-multiple-media':''}"><span>${escape(entry.year)}</span><div class="work-copy"><h3>${workTitle(entry,media)}</h3>${workDescription(entry)}${!category?`<p class="work-field">${entry.categories.map(id=>escape(categories.find(item=>item.id===id).label)).join(' / ')}</p>`:''}</div>${media}</article>`;}).join('')}</div></section></section>`;
+ main.innerHTML=`<section class="content text-content"><h1>Works</h1><form class="works-search" role="search"><label for="works-search-input">작업 검색</label><div><input id="works-search-input" type="search" value="${escape(worksQuery)}" placeholder="작품명, 아티스트, 역할, 연도" autocomplete="off"><button type="button" class="works-search-clear" aria-label="검색어 지우기">초기화</button></div><p class="works-search-status" role="status" aria-live="polite"></p></form><nav class="work-categories" aria-label="작업 분야">${filters.map(filter=>`<a href="#works/${filter.id}" ${filter.id===group.id?'aria-current="page"':''}>${escape(filter.label)}</a>`).join('')}</nav><section class="work-group" id="group-${group.id}"><h2>${escape(group.label)}<span class="work-sort-label">최신순 · ${works.length}개</span></h2><div>${works.map(entry=>{const media=workMedia(entry);return `<article id="work-${group.id}-${entry.id}" data-work-id="${escape(entry.id)}" class="work-row${media?' has-thumbnail':''}${media.includes('is-multiple')?' has-multiple-media':''}"><span>${escape(entry.year)}</span><div class="work-copy"><h3>${workTitle(entry,media)}</h3>${workDescription(entry)}${!category?`<p class="work-field">${entry.categories.map(id=>escape(categories.find(item=>item.id===id).label)).join(' / ')}</p>`:''}</div>${media}</article>`;}).join('')}</div></section></section>`;
+ const searchInput=main.querySelector('#works-search-input');
+ const searchRows=[...main.querySelectorAll('.work-row')];
+ const searchIndex=new Map(works.map(entry=>[entry.id,normalizeWorkSearch([entry.title,entry.description,entry.year,recordDetails[entry.id]?.roles,...entry.categories.map(id=>categories.find(item=>item.id===id)?.label||'')].join(' '))]));
+ const empty=document.createElement('p');empty.className='works-search-empty';empty.textContent='검색 결과가 없습니다. 검색어를 바꾸거나 전체 작업에서 찾아보세요.';main.querySelector('.work-group').append(empty);
+ function filterWorks(){worksQuery=searchInput.value;const query=normalizeWorkSearch(worksQuery);let count=0;for(const row of searchRows){row.hidden=!searchIndex.get(row.dataset.workId).includes(query);if(!row.hidden)count++;}empty.hidden=count>0;main.querySelector('.work-sort-label').textContent=query?`검색 결과 · ${count}개`:`최신순 · ${works.length}개`;main.querySelector('.works-search-status').textContent=query?`${group.label} ${works.length}개 중 ${count}개`:'';main.querySelector('.works-search-clear').hidden=!worksQuery;}
+ searchInput.addEventListener('input',filterWorks);main.querySelector('.works-search').addEventListener('submit',event=>event.preventDefault());main.querySelector('.works-search-clear').addEventListener('click',()=>{searchInput.value='';filterWorks();searchInput.focus();});filterWorks();
  main.querySelectorAll('[data-work-video]').forEach(button=>button.addEventListener('click',()=>openWorkVideo(button.dataset.workVideo,undefined,button)));
  main.querySelectorAll('.exhibition-open').forEach(button=>button.addEventListener('click',event=>openWorkIntroduction(button.dataset.exhibition,event.currentTarget)));
  main.querySelectorAll('[data-work-photo-set]').forEach(button=>button.addEventListener('click',()=>{photoReturn=button;lightboxPhotos=workPhotoSets[button.dataset.workPhotoSet];photoIndex=Number(button.dataset.workPhotoIndex);hexMediaTab="photos";renderLightbox();dialog.showModal();}));
@@ -229,7 +248,7 @@ function openWorkVideo(id,url,trigger){
 }
 document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link||!youtubeClip(link.href))return;const row=link.closest('[data-work-id]');const id=row?.dataset.workId||(videoDialog.contains(link)?videoWork:dialog.contains(link)?dialog.dataset.workId:exhibitionReturn?.dataset.exhibition);if(!id)return;event.preventDefault();openWorkVideo(id,link.href,link);},true);
 function renderBiography(){
- main.innerHTML=`<section class="content text-content biography"><h1>Biography</h1><section><h2>정다운</h2><p>사운드 아티스트 · 작곡가 · 프로듀서 · 사운드 엔지니어 겸 포토그래퍼</p></section><figure class="biography-photo"><img src="./works/biography-studio.jpg" alt="햇빛이 들어오는 작업실의 신디사이저와 헤드폰" width="734" height="740" loading="lazy"></figure><section><h2>Education</h2>${profile.education.map(item=>`<p>${escape(item.school)}<br>${escape(item.detail)}</p>`).join('')}</section><section><h2>Links</h2>${external('https://www.instagram.com/jeongdawn/','Instagram @jeongdawn')}</section><footer>새벽소리 · 사업자등록번호 102-17-67120</footer></section>`;
+ main.innerHTML=`<section class="content text-content biography"><h1>Biography</h1><section><h2>정다운</h2><p>사운드 아티스트 · 작곡가 · 프로듀서 · 사운드 엔지니어 겸 포토그래퍼</p></section><figure class="biography-photo"><img src="./works/biography-studio.jpg" alt="햇빛이 들어오는 작업실의 신디사이저와 헤드폰" width="734" height="740" loading="lazy"></figure><section><h2>Education</h2>${profile.education.map(item=>`<p>${escape(item.school)}<br>${escape(item.detail)}</p>`).join('')}</section><section class="biography-english" lang="en"><h2>About DAWN</h2><p>Jeong Dawn (DAWN) is a sound artist, composer, producer, sound engineer, and photographer. His practice spans sound art, music production, and interactive sound installations.</p><p>He works across exhibitions, film, theatre, and live performance, combining composition, sound design, mixing, and Max programming.</p></section><section class="contact"><h2>Contact</h2><p>작업 및 협업 문의 · Project inquiries<br><a href="mailto:jeongdawn@naver.com">jeongdawn@naver.com</a></p></section><section><h2>Links</h2>${external('https://www.instagram.com/jeongdawn/','Instagram @jeongdawn')}</section><footer>새벽소리 · 사업자등록번호 102-17-67120</footer></section>`;
 }
 function renderLightbox(){
  const photo=lightboxPhotos[photoIndex];

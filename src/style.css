@@ -148,3 +148,7 @@
 .exhibition-body h3.artwork-part-heading{border-top:0;padding-top:0}
 
 .biography-photo{margin:0 0 55px;max-width:440px}.biography-photo img{width:100%;height:auto}
+
+.home-introduction{flex:none;text-align:center;padding:18px 0 8px;color:#65776b;font-size:12px;line-height:1.8}.home-introduction p{margin:0}.home-introduction p+p{font-size:11px;margin-top:3px}.home-photo img{max-height:calc(100dvh - 155px)}
+.contact a{text-decoration:underline;text-underline-offset:4px}.biography-english{max-width:540px}.works-search{margin:0 0 12px;max-width:420px}.works-search label{display:block;font-size:11px;color:#65776b;margin-bottom:9px}.works-search>div{display:flex;align-items:center;gap:14px;border-bottom:1px solid #aebbb3}.works-search input{width:100%;min-width:0;border:0;background:transparent;border-radius:0;padding:9px 0;font-size:13px;outline-offset:3px}.works-search input::placeholder{color:#77857e}.works-search-clear{flex:none;border:0;background:none;font-size:11px;padding:9px 2px}.works-search-status{font-size:11px;color:#65776b;min-height:15px;margin:7px 0}.works-search-empty{font-size:12px;line-height:1.9;color:#65776b;padding:15px 0 40px}.work-row[hidden],.works-search-empty[hidden],.works-search-clear[hidden]{display:none}
+@media(max-width:600px){.home-introduction{font-size:11px;padding-top:12px}.home-photo img{max-height:calc(100dvh - 240px)}.works-search{max-width:none}.works-search input{font-size:16px}}
