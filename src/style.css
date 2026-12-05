@@ -153,8 +153,8 @@
 .contact a{text-decoration:underline;text-underline-offset:4px}.biography-english{max-width:540px}.works-search{margin:0 0 12px;max-width:420px}.works-search label{display:block;font-size:11px;color:#626d7d;margin-bottom:9px}.works-search>div{display:flex;align-items:center;gap:14px;border-bottom:1px solid #adb9c9}.works-search input{width:100%;min-width:0;border:0;background:transparent;border-radius:0;padding:9px 0;font-size:13px;outline-offset:3px}.works-search input::placeholder{color:#758294}.works-search-clear{flex:none;border:0;background:none;font-size:11px;padding:9px 2px}.works-search-status{font-size:11px;color:#626d7d;min-height:15px;margin:7px 0}.works-search-empty{font-size:12px;line-height:1.9;color:#626d7d;padding:15px 0 40px}.work-row[hidden],.works-search-empty[hidden],.works-search-clear[hidden]{display:none}
 @media(max-width:600px){.home-introduction{font-size:11px;padding-top:12px}.home-photo img{max-height:calc(100dvh - 240px)}.works-search{max-width:none}.works-search input{font-size:16px}}
 
-/* Quiet dawn: a cool paper ground with a faint lavender and peach tint. */
-:root{--dawn-paper:#e2e8ef;--dawn-wash:radial-gradient(ellipse at 100% 0%,#e4dfeb80 0%,transparent 58%),radial-gradient(ellipse at 98% 100%,#f3e3df66 0%,transparent 55%),linear-gradient(105deg,#dce5ef 0%,#e2e8ef 55%,#e5e6ed 100%);background:var(--dawn-paper)}
+/* Soft halo: diffused apricot light on a cool paper ground. */
+:root{--dawn-paper:#e2e8ef;--dawn-wash:radial-gradient(ellipse at 48% 54%,#ffe5b5a6 0%,#ffe8ce70 23%,transparent 55%),radial-gradient(ellipse at 85% 58%,#f1bfc16b 0%,#f4d6d052 30%,transparent 62%),radial-gradient(ellipse at 100% 0%,#e4dfeb99 0%,transparent 60%),linear-gradient(105deg,#dce5ef 0%,#e5e7ed 65%,#e6e3ed 100%);background:var(--dawn-paper)}
 body{background-color:var(--dawn-paper);background-image:var(--dawn-wash);background-attachment:fixed;background-repeat:no-repeat;background-size:100vw 100vh;min-height:100dvh}
 .lightbox,.exhibition-dialog,.video-dialog{background-color:var(--dawn-paper);background-image:var(--dawn-wash)}
 .work-categories{background:var(--dawn-paper)}
