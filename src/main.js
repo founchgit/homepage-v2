@@ -120,6 +120,15 @@ exhibitionDialog.addEventListener('click',event=>{const button=event.target.clos
 function renderScenes(){
  main.innerHTML=`<section class="scenes-page" aria-label="대표 작업"><header class="scenes-header"><h1>Scenes</h1><span class="scenes-intro">Selected works</span></header><div class="scenes-board">${scenePhotos.map(photo=>`<a class="scene-slide" href="${photo.href}" aria-label="${escape(photo.title)} 보기"><div class="scene-image"><img src="${photo.image}" alt="${escape(photo.title)}"></div><div class="scene-copy"><p>${escape(photo.part)}</p><h2>${escape(photo.title)}</h2></div></a>`).join('')}</div></section>`;
 }
+// Open featured works over Scenes without replacing its route or scroll position.
+main.addEventListener('click',event=>{
+ const link=event.target.closest('.scene-slide');
+ if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const [section,,id]=link.getAttribute('href').slice(1).split('/');
+ if(section!=='works'||!id||!exhibitionIntroductions[id])return;
+ event.preventDefault();
+ openWorkIntroduction(id,link);
+});
 function renderPhotography(){
  const photos=currentPlace==='All'?photographs:photographs.filter(photo=>photo.place===currentPlace);
  main.innerHTML=`<section class="content"><h1>Photography</h1><p class="page-intro"><span>Film photographs</span></p><div class="place-filters" role="group" aria-label="촬영 지역">${places.map(place=>`<button data-place="${place}" aria-pressed="${place===currentPlace}">${place}</button>`).join('')}</div><div class="photographs">${photos.map(photo=>`<figure><button class="photo-button" data-photo="${photo.id}" aria-label="${photo.place} 필름 사진 크게 보기"><img src="${photo.src}" alt="${photo.place}에서 촬영한 필름 사진" width="${photo.width}" height="${photo.height}" loading="lazy"></button><figcaption>${photo.place}</figcaption></figure>`).join('')}</div></section>`;
