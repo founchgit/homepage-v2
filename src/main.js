@@ -79,7 +79,7 @@ let photoIndex=0;
 let lightboxPhotos=photographs;
 let photoReturn;
 function renderHome(){
- main.innerHTML=`<section class="home" aria-label="필름 사진"><div class="home-photo"><img src="./photographs/home-film.jpg" width="638" height="636" alt="DAWN의 필름 사진"></div><div class="home-introduction"><p>사운드 아트 · 음악 제작 · 인터랙티브 사운드</p></div></section>`;
+ main.innerHTML=`<section class="home" aria-label="필름 사진"><div class="home-photo"><img src="./photographs/home-film.jpg" width="638" height="636" alt="DAWN의 필름 사진"></div></section>`;
 }
 const scenePhotos=[
  {image:'./works/phasic-1.jpg',title:'PRELUDE 01: Omyo Cho «Phasic»',part:'사운드 아트·전시',href:'#works/sound-art/hanwha-pompidou-ceiling'},
