@@ -157,7 +157,7 @@
 :root{--dawn-paper:#e2e8ef;--dawn-wash:radial-gradient(ellipse at 48% 54%,#ffe5b5a6 0%,#ffe8ce70 23%,transparent 55%),radial-gradient(ellipse at 85% 58%,#f1bfc16b 0%,#f4d6d052 30%,transparent 62%),radial-gradient(ellipse at 100% 0%,#e4dfeb99 0%,transparent 60%),linear-gradient(105deg,#dce5ef 0%,#e5e7ed 65%,#e6e3ed 100%);background:var(--dawn-paper)}
 body{background-color:var(--dawn-paper);background-image:var(--dawn-wash);background-attachment:fixed;background-repeat:no-repeat;background-size:100vw 100vh;min-height:100dvh}
 .lightbox,.exhibition-dialog,.video-dialog{background-color:var(--dawn-paper);background-image:var(--dawn-wash)}
-.work-categories{background:var(--dawn-paper)}
+.work-categories{background:transparent}
 @media print{body{background:#fff}.lightbox,.exhibition-dialog,.video-dialog{background:#fff}}
 
 /* Workshop information and an embedded pre-workshop survey. */
