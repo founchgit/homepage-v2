@@ -262,7 +262,7 @@ function renderWorkshop(selectedPage){
 <p>워크숍 1주차에는 직접 마이크를 제작하고 다양한 방식으로 소리를 수집하는 실습을 진행할 예정입니다.</p>
 <ul><li><strong>컨택트 마이크(Contact Microphone)</strong>는 공기를 통해 전달되는 소리를 수음하는 일반적인 마이크와 달리, 물체에 직접 접촉하여 물체를 통해 전달되는 진동을 수음하는 마이크입니다.</li><li><strong>하이드로폰(Hydrophone)</strong>은 물속에서 전달되는 소리를 수음하는 마이크입니다.</li></ul>
 <p>LOM과 LeafAudio 등의 브랜드에서는 이러한 비일상적인 소리의 탐색을 위한 다양한 마이크와 센서를 제작하고 있습니다. 필드 레코딩, 사운드 디자인, 사운드 아트 등 다양한 분야에서 활용되고 있으며, 이번 워크숍에서도 직접 마이크를 제작하여 이러한 소리의 수음 방식을 경험해 보고자 합니다.</p>
-<p>※ 참고할 만한 상용 제품과 영상</p><ul class="workshop-listening"><li><a href="https://youtu.be/PisrknWLpR8?si=PJML-_eziUxkIhig" target="_blank" rel="noopener noreferrer">Robert Dudzic – 사운드 디자인 영상</a></li><li><a href="https://www.leaf-audio.com/contact-microphone" target="_blank" rel="noopener noreferrer">LeafAudio – Contact Microphone</a></li><li><a href="https://www.aquarianaudio.com/AqAudDocs/H2a_manual.pdf" target="_blank" rel="noopener noreferrer">Aquarian Audio – H2a Hydrophone</a></li></ul>
+<p>※ 참고할 만한 상용 제품과 영상</p><ul class="workshop-listening"><li><a href="https://youtu.be/PisrknWLpR8?si=PJML-_eziUxkIhig" target="_blank" rel="noopener noreferrer">Robert Dudzic – 사운드 디자인 영상</a></li><li><a href="https://www.leaf-audio.com/contact-microphone" target="_blank" rel="noopener noreferrer">LeafAudio – Contact Microphone</a></li><li><a href="https://www.youtube.com/watch?v=O9Jd7SoIu_Y" target="_blank" rel="noopener noreferrer">Aquarian Audio – H2a Hydrophone</a></li></ul>
 <h3>1. 컨택트 마이크 및 하이드로폰(수중 마이크) 제작</h3>
 <ul><li>제작 수량: 컨택트 마이크 1개, 하이드로폰 1개</li><li>예상 재료비: 1인당 약 2만 원</li></ul>
 <p>당초 재료비 부담 없이 진행하고자 하였으나, 예상보다 많은 분께서 참여해 주셔서 부득이하게 재료비를 받게 되었습니다. 원활한 재료 준비를 위해 사전에 안내드리는 계좌로 입금해 주시면 감사하겠습니다.</p>
